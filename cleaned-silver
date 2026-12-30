@@ -1,0 +1,26 @@
+-- step 1 remove duplicates and rename columns
+create or replace table healthcare_cleaned as
+select distinct
+    Name as name,
+    Age as age,
+    Gender as gender,
+    `Blood Type` as blood_type,
+    `Medical Condition` as medical_condition,
+    `Date of Admission` as date_of_admission,
+    Doctor as doctor,
+    Hospital as hospital,
+    `Insurance Provider` as insurance_provider,
+    `Billing Amount` as billing_amount,
+    `Room Number` as room_number,
+    `Admission Type` as admission_type,
+    `Discharge Date` as discharge_date,
+    Medication as medication,
+    `Test Results` as test_results
+from healthcare_dataset;
+
+-- step 2 count records
+select count(*)
+from healthcare_cleaned;
+
+-- step 3 describe the columns
+describe healthcare_cleaned;

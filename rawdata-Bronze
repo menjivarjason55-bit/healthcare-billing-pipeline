@@ -1,0 +1,37 @@
+-- step 1 preview
+select *
+from healthcare_dataset
+limit 10;
+
+-- step 2 count records
+select count(*)
+from healthcare_dataset;
+
+-- step 3 describe the columns
+describe healthcare_dataset;
+
+-- step 4 check for null values
+select *
+from healthcare_dataset
+where Name is null
+or Age is null
+or Gender is null
+or `Blood Type` is null
+or `Medical Condition` is null
+or `Date of Admission` is null
+or Doctor is null
+or Hospital is null
+or `Insurance Provider` is null
+or `Billing Amount` is null
+or `Room Number` is null
+or `Admission Type` is null
+or `Discharge Date` is null
+or Medication is null
+or `Test Results` is null;
+
+-- step 5 check for duplicates
+select count(*) as unique_records
+from (
+    select distinct *
+    from healthcare_dataset
+) as unique_data;

@@ -1,0 +1,17 @@
+-- step 1 table
+create or replace table healthcare_summary as
+select hospital,
+       count(*) as total_records,
+       sum(billing_amount) as total_billing,
+       avg(billing_amount) as average_billing
+from healthcare_cleaned
+group by hospital;
+
+-- step 2 preview gold records
+select *
+from healthcare_summary
+limit 10;
+
+-- step 3 validate total records
+select sum(total_records)
+from healthcare_summary;
